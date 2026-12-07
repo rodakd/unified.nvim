@@ -16,6 +16,7 @@ local function open_file_node(node)
 
   if not win or not vim.api.nvim_win_is_valid(win) or win == tree_win then
     vim.cmd("rightbelow vsplit")
+    vim.cmd("setlocal winfixwidth< cursorline< statusline< number< relativenumber< signcolumn< foldenable< list< wrap<")
     win = vim.api.nvim_get_current_win()
     state.main_win = win
     -- Restore focus to the tree window so the cursor does not jump

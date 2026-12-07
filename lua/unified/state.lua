@@ -47,7 +47,8 @@ function M.get_main_window()
   local valid_file_tree_win = M.file_tree_win and vim.api.nvim_win_is_valid(M.file_tree_win)
   for _, win in ipairs(vim.api.nvim_tabpage_list_wins(current_tab)) do
     local is_tree = valid_file_tree_win and win == M.file_tree_win
-    if not is_tree and vim.bo[vim.api.nvim_win_get_buf(win)].buftype == "" then
+    local buf = vim.api.nvim_win_get_buf(win)
+    if not is_tree and (vim.bo[buf].buftype == "" or vim.bo[buf].filetype == "oil") then
       M.main_win = win
       return win
     end

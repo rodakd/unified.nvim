@@ -7,15 +7,21 @@ local actions = require("unified.file_tree.actions")
 local position_cursor_on_first_file
 
 local function apply_tree_window_options(win)
-  vim.wo[win].winfixwidth = true
-  vim.wo[win].cursorline = true
-  vim.wo[win].statusline = "File Explorer"
-  vim.wo[win].number = false
-  vim.wo[win].relativenumber = false
-  vim.wo[win].signcolumn = "no"
-  vim.wo[win].foldenable = false
-  vim.wo[win].list = false
-  vim.wo[win].wrap = false
+  local opts = {
+    winfixwidth = true,
+    cursorline = true,
+    statusline = "File Explorer",
+    number = false,
+    relativenumber = false,
+    signcolumn = "no",
+    foldenable = false,
+    list = false,
+    wrap = false,
+  }
+
+  for name, value in pairs(opts) do
+    vim.api.nvim_set_option_value(name, value, { scope = "local", win = win })
+  end
 end
 
 function M.setup()
